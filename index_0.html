@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Find support for older people in Ireland</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b3b;
+      --muted: #435564;
+      --blue: #064b75;
+      --blue-dark: #033954;
+      --pale: #edf6fb;
+      --border: #657b89;
+      --focus: #a33b00;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f7f9;
+      color: var(--ink);
+      font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--blue); }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible + .choice-card {
+      outline: 4px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 2;
+      padding: .75rem 1rem;
+      background: var(--white);
+    }
+
+    .skip-link:focus {
+      left: .5rem;
+      top: .5rem;
+    }
+
+    header {
+      padding: 1rem;
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    header .wrap,
+    main {
+      width: min(100% - 2rem, 720px);
+      margin: 0 auto;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    main { padding: 1.5rem 0 3rem; }
+
+    .panel {
+      padding: clamp(1rem, 5vw, 2rem);
+      border: 1px solid #c5d0d7;
+      border-radius: 1rem;
+      background: var(--white);
+      box-shadow: 0 4px 16px #142b3b12;
+    }
+
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 1.5rem 0 .5rem;
+      font-size: clamp(1.45rem, 6vw, 1.9rem);
+      line-height: 1.3;
+    }
+
+    h3 { margin: 1rem 0 .25rem; }
+    p { margin: .5rem 0 1rem; }
+    .muted { color: var(--muted); }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 1rem;
+      margin-bottom: 1.5rem;
+      accent-color: var(--blue);
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    legend {
+      margin-bottom: .25rem;
+      font-size: 1.4rem;
+      font-weight: 750;
+    }
+
+    .field-hint {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .choices {
+      display: grid;
+      gap: .75rem;
+    }
+
+    .choice { position: relative; }
+
+    .choice input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .choice-card {
+      display: flex;
+      min-height: 5.25rem;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: .75rem;
+      background: var(--white);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .choice-card:hover { background: var(--pale); }
+
+    .choice input:checked + .choice-card {
+      border-color: var(--blue);
+      background: var(--pale);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .error {
+      min-height: 1.6em;
+      color: #9b2500;
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    button {
+      min-height: 3.25rem;
+      padding: .75rem 1.25rem;
+      border: 2px solid var(--blue);
+      border-radius: .5rem;
+      background: var(--blue);
+      color: var(--white);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--blue-dark); }
+
+    button.secondary {
+      background: var(--white);
+      color: var(--blue);
+    }
+
+    button.secondary:hover { background: var(--pale); }
+
+    .notice {
+      margin: 1rem 0;
+      padding: .75rem 1rem;
+      border-left: 5px solid var(--blue);
+      background: var(--pale);
+    }
+
+    .summary-list,
+    .resource-list {
+      padding-left: 1.5rem;
+    }
+
+    .summary-list li,
+    .resource-list li {
+      margin: .75rem 0;
+    }
+
+    .resource-link {
+      display: inline-block;
+      padding: .25rem 0;
+      font-weight: 700;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap">
+      <p>Information and links to official services in Ireland</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="page-title">
+      <h1 id="page-title" tabindex="-1">Find support for older people</h1>
+      <p class="muted">
+        Answer three questions to see official information that may be useful.
+        This prototype does not check eligibility.
+      </p>
+
+      <div id="flow">
+        <div class="progress-row">
+          <span id="step-label">Step 1 of 3</span>
+          <span id="step-name">Living situation</span>
+        </div>
+
+        <progress
+          id="progress"
+          value="1"
+          max="3"
+          aria-label="Progress: step 1 of 3"
+        ></progress>
+
+        <form id="question-form" novalidate>
+          <div id="question-screen" aria-live="polite"></div>
+          <p id="error-message" class="error" role="alert"></p>
+
+          <div class="buttons">
+            <button type="button" id="back-button" class="secondary" hidden>
+              Back
+            </button>
+            <button type="submit" id="next-button">Continue</button>
+          </div>
+        </form>
+      </div>
+
+      <section id="results-screen" aria-live="polite" hidden></section>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Answers stay in memory only. This prototype does not save or submit them.
+    const answers = {
+      living: "",
+      disability: "",
+      support: []
+    };
+
+    const steps = [
+      {
+        key: "living",
+        name: "Living situation",
+        question: "Which best describes your living situation?",
+        options: [
+          { value: "alone", icon: "👤", label: "I live alone" },
+          {
+            value: "others",
+            icon: "🏠",
+            label: "I live with other people, but not a partner"
+          },
+          { value: "partnered", icon: "👥", label: "I live with a partner" }
+        ]
+      },
+      {
+        key: "disability",
+        name: "Disability or long-term illness",
+        question: "Do you have a disability or long-term illness?",
+        options: [
+          { value: "yes", icon: "♿", label: "Yes" },
+          { value: "no", icon: "💬", label: "No" },
+          { value: "unsure", icon: "❔", label: "I am not sure" }
+        ]
+      },
+      {
+        key: "support",
+        name: "Type of support",
+        question: "What would you like information about?",
+        hint: "Select all that apply.",
+        options: [
+          {
+            value: "income",
+            icon: "💶",
+            label: "Extra payments and help with household costs"
+          },
+          {
+            value: "health",
+            icon: "🩺",
+            label: "Medical card or GP visit card"
+          },
+          {
+            value: "disability",
+            icon: "❤️",
+            label: "Disability or long-term illness supports"
+          },
+          { value: "unsure", icon: "❔", label: "I am not sure" }
+        ]
+      }
+    ];
+
+    const links = {
+      pensions:
+        "https://services.mywelfare.ie/en/topics/pensions-and-older-people/",
+      fuelAllowance:
+        "https://services.mywelfare.ie/en/topics/health-disability-illness/fuel-allowance/",
+      hseSchemes:
+        "https://www2.hse.ie/services/schemes-allowances/",
+      over70MedicalCard:
+        "https://www2.hse.ie/services/schemes-allowances/medical-cards/other-types-of-medical-card/over-70s/",
+      over70GpCard:
+        "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/over-70s/",
+      disabilitySchemes:
+        "https://www2.hse.ie/services/schemes-allowances/",
+      livingAlone:
+        "https://www.gov.ie/en/department-of-social-protection/services/living-alone-increase/"
+    };
+
+    let currentStep = 0;
+
+    const form = document.querySelector("#question-form");
+    const questionScreen = document.querySelector("#question-screen");
+    const errorMessage = document.querySelector("#error-message");
+    const stepLabel = document.querySelector("#step-label");
+    const stepName = document.querySelector("#step-name");
+    const progress = document.querySelector("#progress");
+    const backButton = document.querySelector("#back-button");
+    const nextButton = document.querySelector("#next-button");
+    const flow = document.querySelector("#flow");
+    const resultsScreen = document.querySelector("#results-screen");
+    const pageTitle = document.querySelector("#page-title");
+
+    function renderStep() {
+      const step = steps[currentStep];
+      const isMultiSelect = step.key === "support";
+
+      stepLabel.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+      stepName.textContent = step.name;
+      progress.value = currentStep + 1;
+      progress.setAttribute(
+        "aria-label",
+        `Progress: step ${currentStep + 1} of ${steps.length}`
+      );
+
+      backButton.hidden = currentStep === 0;
+      nextButton.textContent =
+        currentStep === steps.length - 1 ? "Show my results" : "Continue";
+      errorMessage.textContent = "";
+
+      const hint = step.hint
+        ? `<p class="field-hint" id="choice-hint">${step.hint}</p>`
+        : "";
+
+      questionScreen.innerHTML = `
+        <fieldset ${step.hint ? 'aria-describedby="choice-hint"' : ""}>
+          <legend>${step.question}</legend>
+          ${hint}
+          <div class="choices">
+            ${step.options.map(option => {
+              const selected = isMultiSelect
+                ? answers.support.includes(option.value)
+                : answers[step.key] === option.value;
+
+              return `
+                <div class="choice">
+                  <input
+                    type="${isMultiSelect ? "checkbox" : "radio"}"
+                    id="${step.key}-${option.value}"
+                    name="${step.key}"
+                    value="${option.value}"
+                    ${selected ? "checked" : ""}
+                  >
+                  <label class="choice-card" for="${step.key}-${option.value}">
+                    <span class="icon" aria-hidden="true">${option.icon}</span>
+                    <span>${option.label}</span>
+                  </label>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+      `;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const step = steps[currentStep];
+
+      if (step.key === "support") {
+        answers.support = Array.from(
+          form.querySelectorAll('input[name="support"]:checked')
+        ).map(input => input.value);
+
+        if (answers.support.length === 0) {
+          errorMessage.textContent = "Select at least one option to continue.";
+          form.querySelector('input[name="support"]').focus();
+          return;
+        }
+      } else {
+        const selected = form.querySelector(
+          `input[name="${step.key}"]:checked`
+        );
+
+        if (!selected) {
+          errorMessage.textContent = "Choose an option to continue.";
+          form.querySelector(`input[name="${step.key}"]`).focus();
+          return;
+        }
+
+        answers[step.key] = selected.value;
+      }
+
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        renderStep();
+        pageTitle.focus();
+        return;
+      }
+
+      showResults();
+    });
+
+    backButton.addEventListener("click", () => {
+      if (currentStep > 0) {
+        if (steps[currentStep].key === "support") {
+          answers.support = Array.from(
+            form.querySelectorAll('input[name="support"]:checked')
+          ).map(input => input.value);
+        }
+
+        currentStep--;
+        renderStep();
+        pageTitle.focus();
+      }
+    });
+
+    function getAnswerLabel(key) {
+      const labels = {
+        living: {
+          alone: "Lives alone",
+          others: "Lives with other people, not a partner",
+          partnered: "Lives with a partner"
+        },
+        disability: {
+          yes: "Yes",
+          no: "No",
+          unsure: "Not sure"
+        },
+        support: {
+          income: "Extra payments and household costs",
+          health: "Medical card or GP visit card",
+          disability: "Disability or long-term illness supports",
+          unsure: "Not sure"
+        }
+      };
+
+      if (key === "support") {
+        return answers.support.map(value => labels.support[value]).join("; ");
+      }
+
+      return labels[key][answers[key]];
+    }
+
+    function getRecommendedLinks() {
+      const selected = new Set(answers.support);
+      const recommended = [];
+
+      function add(item) {
+        if (!recommended.some(existing => existing.url === item.url)) {
+          recommended.push(item);
+        }
+      }
+
+      if (selected.has("income") || selected.has("unsure")) {
+        add({
+          title: "State Pension and older people information",
+          text: "Find official information about pensions and supports for older people.",
+          url: links.pensions
+        });
+
+        add({
+          title: "Fuel Allowance",
+          text: "Check the current rules and application information.",
+          url: links.fuelAllowance
+        });
+
+        if (answers.living === "alone") {
+          add({
+            title: "Living Alone Increase",
+            text: "Check the official rules for this extra payment.",
+            url: links.livingAlone
+          });
+        }
+
+        add({
+          title: "HSE schemes and allowances",
+          text: "Browse health-related schemes and allowances.",
+          url: links.hseSchemes
+        });
+      }
+
+      if (selected.has("health") || selected.has("unsure")) {
+        add({
+          title: "Medical card for people aged 70 and over",
+          text: "Check the HSE information and application options.",
+          url: links.over70MedicalCard
+        });
+
+        add({
+          title: "GP visit card for people aged 70 and over",
+          text: "Read about applying for an over-70s GP visit card.",
+          url: links.over70GpCard
+        });
+      }
+
+      if (
+        selected.has("disability") ||
+        (answers.disability === "yes" && selected.has("unsure"))
+      ) {
+        add({
+          title: "HSE schemes and allowances",
+          text: "Browse official information about disability, illness and related supports.",
+          url: links.disabilitySchemes
+        });
+
+        add({
+          title: "State Pension and older people information",
+          text: "Check pension and older people support information.",
+          url: links.pensions
+        });
+      }
+
+      return recommended;
+    }
+
+    function showResults() {
+      flow.hidden = true;
+      resultsScreen.hidden = false;
+
+      const recommendations = getRecommendedLinks();
+
+      resultsScreen.innerHTML = `
+        <h2 tabindex="-1" id="results-heading">Official information to check</h2>
+
+        <h3>Your answers</h3>
+        <ul class="summary-list">
+          <li><strong>Living situation:</strong> ${getAnswerLabel("living")}</li>
+          <li>
+            <strong>Disability or long-term illness:</strong>
+            ${getAnswerLabel("disability")}
+          </li>
+          <li><strong>Information requested:</strong> ${getAnswerLabel("support")}</li>
+        </ul>
+
+        <p class="notice">
+          These answers do not determine eligibility. Each payment or scheme
+          has its own rules. Check the linked official pages for current
+          criteria and application steps.
+        </p>
+
+        <h2>Recommended official pages</h2>
+        <ul class="resource-list">
+          ${recommendations.map(item => `
+            <li>
+              <a
+                class="resource-link"
+                href="${item.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >${item.title}</a>
+              <br>
+              <span class="muted">${item.text}</span>
+            </li>
+          `).join("")}
+        </ul>
+
+        <div class="buttons">
+          <button type="button" id="edit-button" class="secondary">
+            Change my answers
+          </button>
+          <button type="button" id="restart-button">Start again</button>
+        </div>
+      `;
+
+      document.querySelector("#results-heading").focus();
+
+      document.querySelector("#edit-button").addEventListener("click", () => {
+        currentStep = 2;
+        resultsScreen.hidden = true;
+        flow.hidden = false;
+        renderStep();
+        pageTitle.focus();
+      });
+
+      document
+        .querySelector("#restart-button")
+        .addEventListener("click", restart);
+    }
+
+    function restart() {
+      answers.living = "";
+      answers.disability = "";
+      answers.support = [];
+      currentStep = 0;
+      resultsScreen.hidden = true;
+      flow.hidden = false;
+      renderStep();
+      pageTitle.focus();
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

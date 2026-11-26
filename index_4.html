@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    padding: 1rem;
+    background: #f4f6f8;
+  }
+
+  main {
+    max-width: 40rem;
+    margin: 2rem auto;
+  }
+
+  label {
+    display: block;
+    margin: 0.75rem 0;
+    padding: 1rem;
+    border: 2px solid #555;
+    border-radius: 0.75rem;
+    background: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  label:focus-within {
+    outline: 3px solid #145da0;
+    outline-offset: 2px;
+  } 
+
+label:has(input:checked) {
+  border-color: #145da0;
+  background: #e8f2fc;
+}
+
+  button {
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find support</title>
+</head>
+<body>
+  <main>
+    <h1>Find support that may be right for you</h1>
+    <p>First, tell us which best describes your living situation.</p>
+
+    <form id="support-form">
+  <living-step>
+    <legend>Which best describes your living situation?</legend>
+
+    <label>
+      <input type="radio" name="living-situation" value="alone" required>
+      I live alone
+    </label>
+
+    <label>
+      <input type="radio" name="living-situation" value="partner">
+      I live with a partner
+    </label>
+
+    <label>
+      <input type="radio" name="living-situation" value="others">
+      I live with other people
+    </label>
+
+    <label>
+      <input type="radio" name="living-situation" value="unsure">
+      I’m not sure
+    </label>
+  </living-step>
+
+<fieldset id="income-step" hidden>
+  <legend>How does your income compare with the limit shown for this support?</legend>
+
+  <label>
+    <input type="radio" name="income" value="below">
+    Below the limit
+  </label>
+
+  <label>
+    <input type="radio" name="income" value="at-or-above">
+    At or above the limit
+  </label>
+
+  <label>
+    <input type="radio" name="income" value="unsure">
+    I’m not sure
+  </label>
+</fieldset>
+
+  <button type="submit">Continue</button>
+</form>
+
+<p id="message" aria-live="polite"></p>
+
+<script>
+  const form = document.querySelector("#support-form");
+  const message = document.querySelector("#message");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const choice = new FormData(form).get("living-situation");
+    message.textContent = `You selected: ${choice}`;
+  });
+</script>
+  </main>
+</body>
+</html>

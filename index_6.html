@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Find support in Ireland</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b3b;
+      --muted: #435564;
+      --blue: #064b75;
+      --blue-dark: #033954;
+      --pale: #edf6fb;
+      --border: #657b89;
+      --focus: #a33b00;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f7f9;
+      color: var(--ink);
+      font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: #064b75; }
+    a:focus-visible, button:focus-visible, input:focus-visible + .choice-card {
+      outline: 4px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: .75rem 1rem;
+      background: var(--white);
+      z-index: 2;
+    }
+    .skip-link:focus { left: .5rem; top: .5rem; }
+
+    header {
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 1rem;
+    }
+
+    header .wrap, main { width: min(100% - 2rem, 720px); margin: 0 auto; }
+
+    header p { margin: 0; font-size: 1rem; }
+
+    main { padding: 1.5rem 0 3rem; }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid #c5d0d7;
+      border-radius: 1rem;
+      padding: clamp(1rem, 5vw, 2rem);
+      box-shadow: 0 4px 16px #142b3b12;
+    }
+
+    h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.2; margin: 0 0 .75rem; }
+    h2 { font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.3; margin: 1.5rem 0 .5rem; }
+    p { margin: .5rem 0 1rem; }
+    .muted { color: var(--muted); }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 1rem;
+      margin-bottom: 1.5rem;
+      accent-color: var(--blue);
+    }
+
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { font-size: 1.4rem; font-weight: 750; margin-bottom: .75rem; }
+
+    .choices { display: grid; gap: .75rem; }
+
+    .choice {
+      position: relative;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 5.25rem;
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: .75rem;
+      background: var(--white);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .choice-card:hover { background: var(--pale); }
+    .choice input:checked + .choice-card {
+      border-color: var(--blue);
+      background: var(--pale);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+
+    .icon { font-size: 1.8rem; line-height: 1; }
+    .error { color: #9b2500; font-weight: 700; min-height: 1.6em; }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    button {
+      min-height: 3.25rem;
+      padding: .75rem 1.25rem;
+      border: 2px solid var(--blue);
+      border-radius: .5rem;
+      background: var(--blue);
+      color: var(--white);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--blue-dark); }
+    button.secondary { background: var(--white); color: var(--blue); }
+    button.secondary:hover { background: var(--pale); }
+
+    .notice {
+      border-left: 5px solid var(--blue);
+      background: var(--pale);
+      padding: .75rem 1rem;
+      margin: 1rem 0;
+    }
+
+    .summary-list { padding-left: 1.5rem; }
+    .summary-list li { margin: .5rem 0; }
+    .resource-list li { margin: .75rem 0; }
+
+    [hidden] { display: none !important; }
+
+    @media (min-width: 600px) {
+      .choices.two-column { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap">
+      <p>Information and links to official services in Ireland</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="page-title">
+      <h1 id="page-title">Find support that may help</h1>
+      <p class="muted">
+        Answer three questions to see a summary and links to official information.
+        This prototype does not check eligibility.
+      </p>
+
+      <div id="flow">
+        <div class="progress-row">
+          <span id="step-label">Step 1 of 3</span>
+          <span id="step-name">Living situation</span>
+        </div>
+        <progress id="progress" value="1" max="3" aria-label="Progress: step 1 of 3"></progress>
+
+        <form id="question-form" novalidate>
+          <div id="question-screen" aria-live="polite"></div>
+          <p id="error-message" class="error" role="alert"></p>
+
+          <div class="buttons">
+            <button type="button" id="back-button" class="secondary" hidden>Back</button>
+            <button type="submit" id="next-button">Continue</button>
+          </div>
+        </form>
+      </div>
+
+      <section id="summary-screen" aria-live="polite" hidden></section>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Answers exist only while this page is open; nothing is saved or submitted.
+    const answers = {
+      living: "",
+      disability: "",
+      income: ""
+    };
+
+    const steps = [
+      {
+        key: "living",
+        name: "Living situation",
+        question: "Which best describes your living situation?",
+        options: [
+          { value: "single", icon: "👤", label: "I am single" },
+          { value: "partnered", icon: "👥", label: "I have a partner" }
+        ]
+      },
+      {
+        key: "disability",
+        name: "Disability or long-term illness",
+        question: "Do you have a disability or long-term illness?",
+        options: [
+          { value: "yes", icon: "♿", label: "Yes" },
+          { value: "no", icon: "💬", label: "No" },
+          { value: "unsure", icon: "❔", label: "I am not sure" }
+        ]
+      },
+      {
+        key: "income",
+        name: "Income",
+        question: "How does your income compare with the demo limit?",
+        options: [
+          { value: "within", icon: "↓", label: "At or below the demo limit" },
+          { value: "above", icon: "↑", label: "Above the demo limit" },
+          { value: "unsure", icon: "❔", label: "I am not sure" }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+
+    const form = document.querySelector("#question-form");
+    const questionScreen = document.querySelector("#question-screen");
+    const errorMessage = document.querySelector("#error-message");
+    const stepLabel = document.querySelector("#step-label");
+    const stepName = document.querySelector("#step-name");
+    const progress = document.querySelector("#progress");
+    const backButton = document.querySelector("#back-button");
+    const nextButton = document.querySelector("#next-button");
+    const flow = document.querySelector("#flow");
+    const summaryScreen = document.querySelector("#summary-screen");
+
+    function renderStep() {
+      const step = steps[currentStep];
+      const savedAnswer = answers[step.key];
+
+      stepLabel.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+      stepName.textContent = step.name;
+      progress.value = currentStep + 1;
+      progress.setAttribute(
+        "aria-label",
+        `Progress: step ${currentStep + 1} of ${steps.length}`
+      );
+
+      backButton.hidden = currentStep === 0;
+      nextButton.textContent = currentStep === steps.length - 1
+        ? "Show my summary"
+        : "Continue";
+      errorMessage.textContent = "";
+
+      let extraInfo = "";
+      if (step.key === "income") {
+        const limit = answers.living === "partnered"
+          ? "€1,160 combined"
+          : "€640";
+
+        const disabilityDescription = {
+          yes: "You said you have a disability or long-term illness.",
+          no: "You said you do not have a disability or long-term illness.",
+          unsure: "You said you are not sure about disability or long-term illness."
+        }[answers.disability];
+
+        extraInfo = `
+          <p class="notice">${disabilityDescription} The demo income limit shown for your living situation is
+            <strong>${limit}</strong>.
+          </p>
+          <p class="muted">This is only a demo figure. Actual rules vary by payment and circumstances.</p>
+        `;
+      }
+
+      questionScreen.innerHTML = `
+        <fieldset>
+          <legend>${step.question}</legend>
+          ${extraInfo}
+          <div class="choices ${step.options.length === 2 ? "two-column" : ""}">
+            ${step.options.map(option => `
+              <div class="choice">
+                <input
+                  type="radio"
+                  id="${step.key}-${option.value}"
+                  name="${step.key}"
+                  value="${option.value}"
+                  required
+                  ${savedAnswer === option.value ? "checked" : ""}
+                >
+                <label class="choice-card" for="${step.key}-${option.value}">
+                  <span class="icon" aria-hidden="true">${option.icon}</span>
+                  <span>${option.label}</span>
+                </label>
+              </div>
+            `).join("")}
+          </div>
+        </fieldset>
+      `;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const step = steps[currentStep];
+      const selected = form.querySelector(`input[name="${step.key}"]:checked`);
+
+      if (!selected) {
+        errorMessage.textContent = "Choose an option to continue.";
+        form.querySelector(`input[name="${step.key}"]`).focus();
+        return;
+      }
+
+      answers[step.key] = selected.value;
+
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        renderStep();
+        document.querySelector("#page-title").focus?.();
+        return;
+      }
+
+      showSummary();
+    });
+
+    backButton.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+      }
+    });
+
+    function displayAnswer(key) {
+      const labels = {
+        living: { single: "Single", partnered: "Has a partner" },
+        disability: {
+          yes: "Yes",
+          no: "No",
+          unsure: "Not sure"
+        },
+        income: {
+          within: "At or below the demo limit",
+          above: "Above the demo limit",
+          unsure: "Not sure"
+        }
+      };
+      return labels[key][answers[key]];
+    }
+
+    function showSummary() {
+      flow.hidden = true;
+      summaryScreen.hidden = false;
+
+      summaryScreen.innerHTML = `
+        <h2 tabindex="-1" id="summary-heading">Your answers</h2>
+        <ul class="summary-list">
+          <li><strong>Living situation:</strong> ${displayAnswer("living")}</li>
+          <li><strong>Disability or long-term illness:</strong> ${displayAnswer("disability")}</li>
+          <li><strong>Income:</strong> ${displayAnswer("income")}</li>
+        </ul>
+
+        <p class="notice">
+          Your answers are not an eligibility decision. Check the official rules for the payment or scheme you are interested in.
+        </p>
+
+        <h2>Official information</h2>
+        <ul class="resource-list">
+          <li>
+            <a href="https://services.mywelfare.ie/" target="_blank" rel="noopener noreferrer">
+              MyWelfare: payments and services
+            </a>
+          </li>
+          <li>
+            <a href="https://services.mywelfare.ie/en/topics/out-of-work-payments/benefit-of-work-estimator/" target="_blank" rel="noopener noreferrer">
+              MyWelfare: Benefit of Work Estimator
+            </a>
+          </li>
+          <li>
+            <a href="https://www2.hse.ie/services/schemes-allowances/" target="_blank" rel="noopener noreferrer">
+              HSE: schemes and allowances
+            </a>
+          </li>
+        </ul>
+
+        <div class="buttons">
+          <button type="button" id="edit-button" class="secondary">Back to my answers</button>
+          <button type="button" id="restart-button">Start again</button>
+        </div>
+      `;
+
+      document.querySelector("#summary-heading").focus();
+      document.querySelector("#edit-button").addEventListener("click", () => {
+        currentStep = 2;
+        summaryScreen.hidden = true;
+        flow.hidden = false;
+        renderStep();
+      });
+      document.querySelector("#restart-button").addEventListener("click", restart);
+    }
+
+    function restart() {
+      answers.living = "";
+      answers.disability = "";
+      answers.income = "";
+      currentStep = 0;
+      summaryScreen.hidden = true;
+      flow.hidden = false;
+      renderStep();
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
