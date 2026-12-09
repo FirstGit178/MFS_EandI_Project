@@ -37,8 +37,41 @@ const resources = {
   livingAlone: {
     title: "Living Alone Increase",
     url: "https://www.gov.ie/en/department-of-social-protection/services/living-alone-increase/"
+  },
+  medicalApply: {
+    title: "Apply for a medical card (HSE)",
+    url: "https://www2.hse.ie/services/schemes-allowances/medical-cards/applying/apply/"
+  },
+  gpApply: {
+    title: "GP visit card information and application (HSE)",
+    url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/"
+  },
+  citizensInfo: {
+    title: "Get help finding the right support (Citizens Information)",
+    url: "https://www.citizensinformation.ie/en/"
   }
 };
+
+const supportCheckboxes = [
+  ...form.querySelectorAll('input[name="support"]')
+];
+const unsureSupport = form.querySelector(
+  'input[name="support"][value="unsure"]'
+);
+
+supportCheckboxes.forEach((checkbox) => {
+  checkbox.addEventListener("change", () => {
+    if (checkbox === unsureSupport && checkbox.checked) {
+      supportCheckboxes.forEach((otherCheckbox) => {
+        if (otherCheckbox !== unsureSupport) {
+          otherCheckbox.checked = false;
+        }
+      });
+    } else if (checkbox.checked) {
+      unsureSupport.checked = false;
+    }
+  });
+});
 
 function showStep(index, moveFocus = true) {
   currentStep = index;
@@ -50,8 +83,13 @@ function showStep(index, moveFocus = true) {
   progress.value = currentStep + 1;
   progressText.textContent = `Step ${currentStep + 1} of ${steps.length}`;
   backButton.hidden = currentStep === 0;
+
   nextButton.textContent =
-    currentStep === steps.length - 1 ? "Show information" : "Continue";
+    currentStep === 0
+      ? "Start"
+      : currentStep === steps.length - 1
+        ? "Show information"
+        : "Continue";
 
   if (moveFocus) {
     const heading = steps[currentStep].querySelector("h2");
@@ -89,6 +127,7 @@ function addResource(resource, description = "") {
 }
 
 function makeResults() {
+  const age = form.querySelector('input[name="age"]:checked')?.value;
   const living = form.querySelector('input[name="living"]:checked')?.value;
   const disability = form.querySelector('input[name="disability"]:checked')?.value;
 
@@ -117,18 +156,13 @@ function makeResults() {
   }
 
   if (selectedSupports.includes("medical")) {
-    addResource(
-      resources.hse,
-      "Information about medical cards and other schemes."
-    );
-    addResource(
-      resources.over70Medical,
-      "For people aged 70 and over; check the official page for conditions."
-    );
-    addResource(
-      resources.over70Gp,
-      "For people aged 70 and over; check the official page for conditions."
-    );
+    if (age === "70-plus") {
+      addResource(resources.over70Medical);
+      addResource(resources.over70Gp);
+    } else {
+      addResource(resources.medicalApply);
+      addResource(resources.gpApply);
+    }
   }
 
   if (
@@ -137,6 +171,10 @@ function makeResults() {
     disability === "unsure"
   ) {
     addResource(resources.hse, "Explore HSE schemes and allowances.");
+
+    if (disability === "unsure") {
+      addResource(resources.citizensInfo);
+    }
 
     if (!selectedSupports.includes("household")) {
       addResource(
@@ -148,9 +186,10 @@ function makeResults() {
 
   if (selectedSupports.includes("unsure")) {
     addResource(
-      resources.pensions,
-      "Browse pensions and older people information."
+      resources.hse,
+      "Browse healthcare schemes and allowances, including the Long-Term Illness Scheme."
     );
+    addResource(resources.citizensInfo);
   }
 
   resultsSummary.textContent =
@@ -170,11 +209,15 @@ function makeResults() {
 
 nextButton.addEventListener("click", () => {
   const activeStep = steps[currentStep];
-  const hasSelection = activeStep.querySelector("input:checked");
 
-  if (!hasSelection) {
-    activeStep.querySelector("input").reportValidity();
-    return;
+  // The intro screen has no answer to select.
+  if (currentStep !== 0) {
+    const hasSelection = activeStep.querySelector("input:checked");
+
+    if (!hasSelection) {
+      activeStep.querySelector("input").reportValidity();
+      return;
+    }
   }
 
   if (currentStep < steps.length - 1) {
@@ -194,7 +237,7 @@ changeAnswersButton.addEventListener("click", () => {
   form.hidden = false;
   resultsSection.hidden = true;
   progress.hidden = false;
-  showStep(2); // Return to Step 3; Back goes to Step 2 & 1.
+  showStep(4); // Return to the support-type question.
 });
 
 restartButton.addEventListener("click", () => {
@@ -205,5 +248,5 @@ restartButton.addEventListener("click", () => {
   showStep(0);
 });
 
-// Show Step 1 on page load without focusing its heading.
+// Show the introduction on page load without focusing its heading.
 showStep(0, false);

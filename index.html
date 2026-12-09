@@ -9,29 +9,49 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="container">
+  <main class="container" id="main">
     <header class="site-header">
       <a class="skip-link" href="#main">Skip to main content</a>
       <p class="eyebrow">Support guide</p>
       <h1>Find government support in Ireland</h1>
-      <p class="intro">
-        Answer a few questions to find links to official information.
-        You can choose more than one type of support.
-      </p>
     </header>
 
-    <div class="notice" role="note">
-      This guide does not check eligibility or provide application forms.
-      It links to official services. Your answers are not saved.
-    </div>
-
     <div class="progress-wrap" aria-label="Progress">
-      <p id="progress-text" aria-live="polite">Step 1 of 3</p>
-      <progress id="progress" value="1" max="3">Step 1 of 3</progress>
+      <p id="progress-text" aria-live="polite">Step 1 of 5</p>
+      <progress id="progress" value="1" max="5">Step 1 of 5</progress>
     </div>
 
     <form id="support-form">
-      <section class="step" data-step="1" aria-labelledby="step-one-title">
+      <section class="step" data-step="1" aria-labelledby="intro-title">
+        <h2 id="intro-title">Find support in Ireland</h2>
+        <p class="intro">
+          Answer a few questions to find links to official information.
+          You can choose more than one type of support.
+        </p>
+        <div class="notice" role="note">
+          This guide does not check eligibility or provide application forms.
+          It links to official services. Your answers are not saved.
+        </div>
+      </section>
+
+      <section class="step" data-step="2" aria-labelledby="age-title" hidden>
+        <h2 id="age-title">What age group are you in?</h2>
+        <p class="hint">Choose one answer.</p>
+
+        <div class="choice-list">
+          <label class="choice-card">
+            <input type="radio" name="age" value="66-69" required>
+            <span class="choice-label">66–69</span>
+          </label>
+
+          <label class="choice-card">
+            <input type="radio" name="age" value="70-plus">
+            <span class="choice-label">70 or older</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" aria-labelledby="step-one-title" hidden>
         <h2 id="step-one-title">What is your living situation?</h2>
         <p class="hint">Choose one answer.</p>
 
@@ -42,7 +62,7 @@
             <span class="choice-label">I live alone</span>
           </label>
 
-	  <label class="choice-card">
+          <label class="choice-card">
             <input type="radio" name="living" value="partner">
             <span class="choice-icon" aria-hidden="true">👥</span>
             <span class="choice-label">I live with a partner</span>
@@ -53,12 +73,10 @@
             <span class="choice-icon" aria-hidden="true">👤👥</span>
             <span class="choice-label">I live with other people, but not a partner</span>
           </label>
-
-
         </div>
       </section>
 
-      <section class="step" data-step="2" aria-labelledby="step-two-title" hidden>
+      <section class="step" data-step="4" aria-labelledby="step-two-title" hidden>
         <h2 id="step-two-title">Do you have a disability or long-term illness?</h2>
         <p class="hint">Choose one answer. It’s okay if you’re not sure.</p>
 
@@ -83,7 +101,7 @@
         </div>
       </section>
 
-      <section class="step" data-step="3" aria-labelledby="step-three-title" hidden>
+      <section class="step" data-step="5" aria-labelledby="step-three-title" hidden>
         <h2 id="step-three-title">What type of support are you looking for?</h2>
         <p class="hint">Select all that apply.</p>
 
@@ -119,7 +137,7 @@
         <button class="button button-secondary" id="back-button" type="button" hidden>
           Back
         </button>
-        <button class="button" id="next-button" type="button">Continue</button>
+        <button class="button" id="next-button" type="button">Start</button>
       </nav>
     </form>
 
@@ -127,14 +145,14 @@
       <h2 id="results-title">Official information that may help</h2>
       <p id="results-summary"></p>
       <ul id="results-list" class="results-list"></ul>
+
       <button class="button button-secondary" id="change-answers-button" type="button">
-  	Change my answers
+        Change my answers
       </button>
 
       <button class="button button-secondary" id="restart-button" type="button">
         Start again
       </button>
-
     </section>
 
     <footer>
