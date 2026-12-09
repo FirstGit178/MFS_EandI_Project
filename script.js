@@ -51,7 +51,11 @@ function showStep(index, moveFocus = true) {
   progressText.textContent = `Step ${currentStep + 1} of ${steps.length}`;
   backButton.hidden = currentStep === 0;
   nextButton.textContent =
-    currentStep === steps.length - 1 ? "Show information" : "Continue";
+    currentStep === 0
+      ? "Start"
+      : currentStep === steps.length - 1
+        ? "Show information"
+        : "Continue";
 
   if (moveFocus) {
     const heading = steps[currentStep].querySelector("h2");
@@ -170,11 +174,15 @@ function makeResults() {
 
 nextButton.addEventListener("click", () => {
   const activeStep = steps[currentStep];
-  const hasSelection = activeStep.querySelector("input:checked");
 
-  if (!hasSelection) {
-    activeStep.querySelector("input").reportValidity();
-    return;
+  // The intro screen has no answer to select.
+  if (currentStep !== 0) {
+    const hasSelection = activeStep.querySelector("input:checked");
+
+    if (!hasSelection) {
+      activeStep.querySelector("input").reportValidity();
+      return;
+    }
   }
 
   if (currentStep < steps.length - 1) {
@@ -194,7 +202,7 @@ changeAnswersButton.addEventListener("click", () => {
   form.hidden = false;
   resultsSection.hidden = true;
   progress.hidden = false;
-  showStep(2); // Return to Step 3; Back goes to Step 2 & 1.
+  showStep(3); // Return to the support-type question.
 });
 
 restartButton.addEventListener("click", () => {
@@ -205,5 +213,5 @@ restartButton.addEventListener("click", () => {
   showStep(0);
 });
 
-// Show Step 1 on page load without focusing its heading.
+// Show the introduction on page load without focusing its heading.
 showStep(0, false);
