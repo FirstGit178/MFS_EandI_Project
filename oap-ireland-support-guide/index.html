@@ -34,7 +34,83 @@
         </div>
       </section>
 
-      <section class="step" data-step="2" aria-labelledby="age-title" hidden>
+      <section class="step" data-step="2" aria-labelledby="support-title" hidden>
+        <h2 id="support-title">What type of support are you looking for?</h2>
+        <p class="hint">Select all that apply.</p>
+
+        <div class="choice-list">
+          <label class="choice-card">
+            <input type="checkbox" name="support" value="social">
+            <span class="choice-icon" aria-hidden="true">🤝</span>
+            <span class="choice-label">Social connections and community supports</span>
+          </label>
+
+          <label class="choice-card">
+            <input type="checkbox" name="support" value="household">
+            <span class="choice-icon" aria-hidden="true">💡</span>
+            <span class="choice-label">Extra payments and help with household costs</span>
+          </label>
+
+          <label class="choice-card">
+            <input type="checkbox" name="support" value="medical">
+            <span class="choice-icon" aria-hidden="true">🩺</span>
+            <span class="choice-label">Medical card or GP visit card</span>
+          </label>
+
+          <label class="choice-card">
+            <input type="checkbox" name="support" value="disability">
+            <span class="choice-icon" aria-hidden="true">💙</span>
+            <span class="choice-label">Disability or long-term illness supports</span>
+          </label>
+
+          <label class="choice-card">
+            <input type="checkbox" name="support" value="unsure">
+            <span class="choice-icon" aria-hidden="true">🔎</span>
+            <span class="choice-label">I am not sure</span>
+          </label>
+        </div>
+
+        <p class="hint">Choose at least one option to continue.</p>
+      </section>
+
+      <section
+        class="step"
+        data-step="social-links"
+        aria-labelledby="social-links-title"
+        hidden
+      >
+        <h2 id="social-links-title">Find local social prescribing support</h2>
+        <p>Select how you’d like to find a local service.</p>
+
+        <div class="choice-list">
+          <a
+            class="choice-card social-link-card"
+            href="https://www.allirelandsocialprescribing.ie/social-prescribing-service-by-county"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="social-link-icon"
+              src="/ireland-counties.svg"
+              alt=""
+              aria-hidden="true"
+            >
+            <span class="choice-label">Search by County</span>
+          </a>
+
+          <a
+            class="choice-card social-link-card"
+            href="https://www.allirelandsocialprescribing.ie/social-prescribing-services-map"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="choice-icon" aria-hidden="true">🗺️</span>
+            <span class="choice-label">Show me on a MAP</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" aria-labelledby="age-title" hidden>
         <h2 id="age-title">What age group are you in?</h2>
         <p class="hint">Choose one answer.</p>
 
@@ -51,8 +127,8 @@
         </div>
       </section>
 
-      <section class="step" data-step="3" aria-labelledby="step-one-title" hidden>
-        <h2 id="step-one-title">What is your living situation?</h2>
+      <section class="step" data-step="4" aria-labelledby="living-title" hidden>
+        <h2 id="living-title">What is your living situation?</h2>
         <p class="hint">Choose one answer.</p>
 
         <div class="choice-list">
@@ -76,8 +152,8 @@
         </div>
       </section>
 
-      <section class="step" data-step="4" aria-labelledby="step-two-title" hidden>
-        <h2 id="step-two-title">Do you have a disability or long-term illness?</h2>
+      <section class="step" data-step="5" aria-labelledby="disability-title" hidden>
+        <h2 id="disability-title">Do you have a disability or long-term illness?</h2>
         <p class="hint">Choose one answer. It’s okay if you’re not sure.</p>
 
         <div class="choice-list">
@@ -99,38 +175,6 @@
             <span class="choice-label">I am not sure</span>
           </label>
         </div>
-      </section>
-
-      <section class="step" data-step="5" aria-labelledby="step-three-title" hidden>
-        <h2 id="step-three-title">What type of support are you looking for?</h2>
-        <p class="hint">Select all that apply.</p>
-
-        <div class="choice-list">
-          <label class="choice-card">
-            <input type="checkbox" name="support" value="household" required>
-            <span class="choice-icon" aria-hidden="true">💡</span>
-            <span class="choice-label">Extra payments and help with household costs</span>
-          </label>
-
-          <label class="choice-card">
-            <input type="checkbox" name="support" value="medical">
-            <span class="choice-icon" aria-hidden="true">🩺</span>
-            <span class="choice-label">Medical card or GP visit card</span>
-          </label>
-
-          <label class="choice-card">
-            <input type="checkbox" name="support" value="disability">
-            <span class="choice-icon" aria-hidden="true">💙</span>
-            <span class="choice-label">Disability or long-term illness supports</span>
-          </label>
-
-          <label class="choice-card">
-            <input type="checkbox" name="support" value="unsure">
-            <span class="choice-icon" aria-hidden="true">🔎</span>
-            <span class="choice-label">I am not sure</span>
-          </label>
-        </div>
-        <p class="hint">Choose at least one option to continue.</p>
       </section>
 
       <nav class="form-nav" aria-label="Form navigation">

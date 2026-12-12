@@ -190,6 +190,13 @@ footer {
   font-size: 1rem;
 }
 
+.social-link-icon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  flex: 0 0 2rem;
+}
+
 .skip-link {
   position: absolute;
   top: -5rem;
