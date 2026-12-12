@@ -1,10 +1,7 @@
-import { questions } from "./questions.js";
-import { supportLinks, getResults } from "./results.js";
-
-console.log("Support options loaded:", supportLinks);
+import { getResults } from "./results.js";
 
 const form = document.querySelector("#support-form");
-const steps = [...document.querySelectorAll(".step")];
+const steps = [...form.querySelectorAll(".step")];
 const progress = document.querySelector("#progress");
 const progressText = document.querySelector("#progress-text");
 const nextButton = document.querySelector("#next-button");
@@ -16,52 +13,24 @@ const announcement = document.querySelector("#announcement");
 const restartButton = document.querySelector("#restart-button");
 const changeAnswersButton = document.querySelector("#change-answers-button");
 
+const supportStepIndex = steps.findIndex(
+  (step) => step.dataset.step === "2",
+);
+const socialLinksStepIndex = steps.findIndex(
+  (step) => step.dataset.step === "social-links",
+);
+const ageStepIndex = steps.findIndex(
+  (step) => step.dataset.step === "3",
+);
+
 let currentStep = 0;
 
-const resources = {
-  pensions: {
-    title: "Pensions and older people information",
-    url: "https://services.mywelfare.ie/en/topics/pensions-and-older-people/"
-  },
-  fuel: {
-    title: "Fuel Allowance",
-    url: "https://services.mywelfare.ie/en/topics/health-disability-illness/fuel-allowance/"
-  },
-  hse: {
-    title: "HSE schemes and allowances",
-    url: "https://www2.hse.ie/services/schemes-allowances/"
-  },
-  over70Medical: {
-    title: "Over-70s Medical Card",
-    url: "https://www2.hse.ie/services/schemes-allowances/medical-cards/other-types-of-medical-card/over-70s/"
-  },
-  over70Gp: {
-    title: "Over-70s GP visit card",
-    url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/over-70s/"
-  },
-  livingAlone: {
-    title: "Living Alone Increase",
-    url: "https://www.gov.ie/en/department-of-social-protection/services/living-alone-increase/"
-  },
-  medicalApply: {
-    title: "Apply for a medical card (HSE)",
-    url: "https://www2.hse.ie/services/schemes-allowances/medical-cards/applying/apply/"
-  },
-  gpApply: {
-    title: "GP visit card information and application (HSE)",
-    url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/"
-  },
-  citizensInfo: {
-    title: "Get help finding the right support (Citizens Information)",
-    url: "https://www.citizensinformation.ie/en/"
-  }
-};
-
 const supportCheckboxes = [
-  ...form.querySelectorAll('input[name="support"]')
+  ...form.querySelectorAll('input[name="support"]'),
 ];
+
 const unsureSupport = form.querySelector(
-  'input[name="support"][value="unsure"]'
+  'input[name="support"][value="unsure"]',
 );
 
 supportCheckboxes.forEach((checkbox) => {
@@ -72,11 +41,46 @@ supportCheckboxes.forEach((checkbox) => {
           otherCheckbox.checked = false;
         }
       });
-    } else if (checkbox.checked) {
+    } else if (checkbox.checked && unsureSupport) {
       unsureSupport.checked = false;
     }
   });
 });
+
+function getSelectedSupports() {
+  return [
+    ...form.querySelectorAll('input[name="support"]:checked'),
+  ].map((input) => input.value);
+}
+
+function isSocialOnlySelection() {
+  const selectedSupports = getSelectedSupports();
+
+  return (
+    selectedSupports.length === 1 &&
+    selectedSupports[0] === "social"
+  );
+}
+
+function getProgressDetails(index) {
+  if (index === socialLinksStepIndex) {
+    return { value: 3, max: 3, text: "Step 3 of 3" };
+  }
+
+  if (index > socialLinksStepIndex) {
+    return {
+      value: index,
+      max: 5,
+      text: `Step ${index} of 5`,
+    };
+  }
+
+  return {
+    value: index + 1,
+    max: 5,
+    text: `Step ${index + 1} of 5`,
+  };
+}
 
 function showStep(index, moveFocus = true) {
   currentStep = index;
@@ -85,16 +89,23 @@ function showStep(index, moveFocus = true) {
     step.hidden = stepIndex !== currentStep;
   });
 
-  progress.value = currentStep + 1;
-  progressText.textContent = `Step ${currentStep + 1} of ${steps.length}`;
-  backButton.hidden = currentStep === 0;
+  const progressDetails = getProgressDetails(currentStep);
+  progress.max = progressDetails.max;
+  progress.value = progressDetails.value;
+  progressText.textContent = progressDetails.text;
 
-  nextButton.textContent =
-    currentStep === 0
-      ? "Start"
-      : currentStep === steps.length - 1
-        ? "Show information"
-        : "Continue";
+  backButton.hidden = currentStep === 0;
+  nextButton.hidden = currentStep === socialLinksStepIndex;
+
+  if (!nextButton.hidden) {
+    if (currentStep === 0) {
+      nextButton.textContent = "Start";
+    } else if (currentStep === steps.length - 1) {
+      nextButton.textContent = "Show information";
+    } else {
+      nextButton.textContent = "Continue";
+    }
+  }
 
   if (moveFocus) {
     const heading = steps[currentStep].querySelector("h2");
@@ -102,13 +113,13 @@ function showStep(index, moveFocus = true) {
     heading.focus();
   }
 
-  announcement.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+  announcement.textContent = progressDetails.text;
 }
 
-function addResource(resource, description = "") {
-  // Avoid showing the same official link more than once.
-  const alreadyAdded = [...resultsList.querySelectorAll("a")]
-    .some((link) => link.href === resource.url);
+function addResource(resource) {
+  const alreadyAdded = [...resultsList.querySelectorAll("a")].some(
+    (link) => link.href === resource.url,
+  );
 
   if (alreadyAdded) {
     return;
@@ -124,8 +135,8 @@ function addResource(resource, description = "") {
 
   item.append(link);
 
-  if (description) {
-    item.append(document.createTextNode(` — ${description}`));
+  if (resource.description) {
+    item.append(document.createTextNode(` — ${resource.description}`));
   }
 
   resultsList.append(item);
@@ -134,71 +145,24 @@ function addResource(resource, description = "") {
 function makeResults() {
   const age = form.querySelector('input[name="age"]:checked')?.value;
   const living = form.querySelector('input[name="living"]:checked')?.value;
-  const disability = form.querySelector('input[name="disability"]:checked')?.value;
+  const disability = form.querySelector(
+    'input[name="disability"]:checked',
+  )?.value;
 
-  const selectedSupports = [
-    ...form.querySelectorAll('input[name="support"]:checked')
-  ].map((input) => input.value);
+  const selectedSupports = getSelectedSupports();
+
+  const resources = getResults({
+    age,
+    living,
+    disability,
+    selectedSupports,
+  });
 
   resultsList.replaceChildren();
-
-  if (selectedSupports.includes("household")) {
-    addResource(
-      resources.fuel,
-      "Information about help with heating costs."
-    );
-    addResource(
-      resources.pensions,
-      "Information about pensions and supports for older people."
-    );
-
-    if (living === "alone") {
-      addResource(
-        resources.livingAlone,
-        "Check the official page for information and conditions."
-      );
-    }
-  }
-
-  if (selectedSupports.includes("medical")) {
-    if (age === "70-plus") {
-      addResource(resources.over70Medical);
-      addResource(resources.over70Gp);
-    } else {
-      addResource(resources.medicalApply);
-      addResource(resources.gpApply);
-    }
-  }
-
-  if (
-    selectedSupports.includes("disability") ||
-    disability === "yes" ||
-    disability === "unsure"
-  ) {
-    addResource(resources.hse, "Explore HSE schemes and allowances.");
-
-    if (disability === "unsure") {
-      addResource(resources.citizensInfo);
-    }
-
-    if (!selectedSupports.includes("household")) {
-      addResource(
-        resources.fuel,
-        "You can also check information about Fuel Allowance."
-      );
-    }
-  }
-
-  if (selectedSupports.includes("unsure")) {
-    addResource(
-      resources.hse,
-      "Browse healthcare schemes and allowances, including the Long-Term Illness Scheme."
-    );
-    addResource(resources.citizensInfo);
-  }
+  resources.forEach(addResource);
 
   resultsSummary.textContent =
-    "These links are starting points, not a decision about eligibility. Check each official page for current rules and how to apply.";
+    "These official links are starting points, not a decision about eligibility. Check each page for current rules and how to apply.";
 
   form.hidden = true;
   resultsSection.hidden = false;
@@ -215,14 +179,29 @@ function makeResults() {
 nextButton.addEventListener("click", () => {
   const activeStep = steps[currentStep];
 
-  // The intro screen has no answer to select.
   if (currentStep !== 0) {
     const hasSelection = activeStep.querySelector("input:checked");
 
     if (!hasSelection) {
-      activeStep.querySelector("input").reportValidity();
+      if (currentStep === supportStepIndex) {
+        announcement.textContent =
+          "Choose at least one type of support to continue.";
+      } else {
+        activeStep.querySelector("input").reportValidity();
+      }
+
       return;
     }
+  }
+
+  if (currentStep === supportStepIndex) {
+    if (isSocialOnlySelection()) {
+      showStep(socialLinksStepIndex);
+    } else {
+      showStep(ageStepIndex);
+    }
+
+    return;
   }
 
   if (currentStep < steps.length - 1) {
@@ -233,6 +212,14 @@ nextButton.addEventListener("click", () => {
 });
 
 backButton.addEventListener("click", () => {
+  if (
+    currentStep === socialLinksStepIndex ||
+    currentStep === ageStepIndex
+  ) {
+    showStep(supportStepIndex);
+    return;
+  }
+
   if (currentStep > 0) {
     showStep(currentStep - 1);
   }
@@ -242,7 +229,7 @@ changeAnswersButton.addEventListener("click", () => {
   form.hidden = false;
   resultsSection.hidden = true;
   progress.hidden = false;
-  showStep(4); // Return to the support-type question.
+  showStep(supportStepIndex);
 });
 
 restartButton.addEventListener("click", () => {
@@ -253,5 +240,4 @@ restartButton.addEventListener("click", () => {
   showStep(0);
 });
 
-// Show the introduction on page load without focusing its heading.
 showStep(0, false);
